@@ -452,27 +452,35 @@
                     <i class="fa-solid fa-images text-sky-400"></i>
                     <span>4. الكتالوج (منتجات ورولوات بالصور)</span>
                 </button>
+                <button onclick="switchTab('ext')" id="tab-ext" class="nav-tab px-4 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-2 transition text-slate-300 hover:bg-slate-700/60 whitespace-nowrap">
+                    <i class="fa-solid fa-layer-group text-amber-400"></i>
+                    <span>5. المعامل الخارجية والزبناء والأرباح</span>
+                </button>
             </div>
         </nav>
     </header>
 
     <!-- شريط تنقل سفلي ثابت للهواتف (Mobile Sticky Bottom Bar) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-slate-900 border-t border-slate-700 z-40 grid grid-cols-4 px-1 py-1.5 shadow-2xl">
-        <button onclick="switchTab('operations')" id="mob-tab-operations" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-white bg-indigo-600 font-extrabold text-[11px] gap-0.5">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-slate-900 border-t border-slate-700 z-40 grid grid-cols-5 px-1 py-1.5 shadow-2xl">
+        <button onclick="switchTab('operations')" id="mob-tab-operations" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-white bg-indigo-600 font-extrabold text-[10px] gap-0.5">
             <i class="fa-solid fa-bolt text-sm"></i>
             <span>العمليات</span>
         </button>
-        <button onclick="switchTab('daily')" id="mob-tab-daily" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] gap-0.5">
+        <button onclick="switchTab('daily')" id="mob-tab-daily" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] gap-0.5">
             <i class="fa-solid fa-file-excel text-sm"></i>
-            <span>اليومية/إكسيل</span>
+            <span>اليومية</span>
         </button>
-        <button onclick="switchTab('workshops')" id="mob-tab-workshops" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] gap-0.5">
+        <button onclick="switchTab('workshops')" id="mob-tab-workshops" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] gap-0.5">
             <i class="fa-solid fa-industry text-sm"></i>
             <span>المعامل 6</span>
         </button>
-        <button onclick="switchTab('catalog')" id="mob-tab-catalog" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] gap-0.5">
+        <button onclick="switchTab('catalog')" id="mob-tab-catalog" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] gap-0.5">
             <i class="fa-solid fa-images text-sm"></i>
             <span>الكتالوج</span>
+        </button>
+        <button onclick="switchTab('ext')" id="mob-tab-ext" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] gap-0.5">
+            <i class="fa-solid fa-layer-group text-sm"></i>
+            <span>الخارجية/زبناء</span>
         </button>
     </nav>
 
@@ -641,19 +649,33 @@
                                     <input type="number" id="sale-price" min="0" step="0.5" placeholder="أدخل الثمن عند البيع" oninput="updateSaleTotalPreview()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base font-black bg-white outline-none focus:ring-2 focus:ring-emerald-500" dir="ltr">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">الزبون / ملاحظة</label>
-                                    <input type="text" id="sale-note" placeholder="زبون درب عمر" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm bg-white outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اختر الزبون المسجل</label>
+                                    <select id="sale-customer-select" onchange="onSaleCustomerSelect()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-xs sm:text-sm font-bold bg-white outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <option value="">-- زبون عابر (بدون سجل) --</option>
+                                    </select>
                                 </div>
                             </div>
 
-                            <div class="bg-slate-900 text-white rounded-xl p-3.5 flex items-center justify-between">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+                                <input type="text" id="sale-note" placeholder="اسم الزبون أو ملاحظة..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer text-xs font-extrabold text-amber-900">
+                                    <input type="checkbox" id="sale-is-credit" class="w-4 h-4 accent-amber-600 rounded">
+                                    <span>تسجيل كـ كريدي على الزبون</span>
+                                </label>
+                            </div>
+
+                            <div class="bg-slate-900 text-white rounded-xl p-3.5 grid grid-cols-3 gap-2 items-center">
                                 <div>
-                                    <span class="text-[11px] text-slate-400 block">الباقي بعد البيع:</span>
-                                    <strong id="sale-after-stock" class="text-sm font-extrabold text-amber-400" dir="ltr">--</strong>
+                                    <span class="text-[10px] text-slate-400 block">الباقي بالمخزون:</span>
+                                    <strong id="sale-after-stock" class="text-xs sm:text-sm font-extrabold text-amber-400" dir="ltr">--</strong>
+                                </div>
+                                <div class="text-center border-x border-slate-700 px-1">
+                                    <span class="text-[10px] text-slate-400 block">صافي ربح البيع:</span>
+                                    <strong id="sale-profit-preview" class="text-xs sm:text-sm font-black text-sky-400" dir="ltr">0.00 MAD</strong>
                                 </div>
                                 <div class="text-left">
-                                    <span class="text-[11px] text-slate-400 block">الطوطال (المجموع):</span>
-                                    <strong id="sale-total-preview" class="text-xl sm:text-2xl font-black text-emerald-400" dir="ltr">0.00 MAD</strong>
+                                    <span class="text-[10px] text-slate-400 block">الطوطال:</span>
+                                    <strong id="sale-total-preview" class="text-base sm:text-xl font-black text-emerald-400" dir="ltr">0.00 MAD</strong>
                                 </div>
                             </div>
 
@@ -808,14 +830,32 @@
                             <img id="fab-out-thumb" src="" alt="" class="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0">
                             <select id="fab-out-select" onchange="syncSelectThumb('fab-out-select', 'fab-out-thumb', 'fabric')" required class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-bold bg-slate-50 outline-none focus:ring-2 focus:ring-orange-500"></select>
                         </div>
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">عدد الرولوات المرسلة</label>
-                                <input type="number" id="fab-out-qty" min="1" value="2" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-extrabold outline-none focus:ring-2 focus:ring-orange-500" dir="ltr">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">الكمية المرسلة *</label>
+                                <input type="number" id="fab-out-qty" min="0.1" step="0.1" value="2" oninput="updateFabOutTotalPreview()" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm font-extrabold outline-none focus:ring-2 focus:ring-orange-500" dir="ltr">
                             </div>
                             <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">الوحدة</label>
+                                <select id="fab-out-unit" onchange="updateFabOutTotalPreview()" class="w-full rounded-xl border border-slate-300 px-2 py-2.5 text-xs sm:text-sm font-extrabold bg-orange-50/50 outline-none focus:ring-2 focus:ring-orange-500">
+                                    <option value="roll">رولو (Roll)</option>
+                                    <option value="kg">كيلو (kg)</option>
+                                    <option value="m">متر (m)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ثمن الوحدة (MAD)</label>
+                                <input type="number" id="fab-out-unit-price" min="0" step="0.5" placeholder="0" oninput="updateFabOutTotalPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm font-extrabold outline-none focus:ring-2 focus:ring-orange-500" dir="ltr">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 items-center">
+                            <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
-                                <input type="date" id="fab-out-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-orange-500" dir="ltr">
+                                <input type="date" id="fab-out-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-orange-500" dir="ltr">
+                            </div>
+                            <div class="bg-orange-50 border border-orange-200 rounded-xl px-3 py-2 text-left">
+                                <span class="text-[10px] font-bold text-orange-800 block">قيمة الثوب المرسلة:</span>
+                                <strong id="fab-out-total-val" class="text-sm font-black text-orange-700" dir="ltr">0.00 MAD</strong>
                             </div>
                         </div>
                         <input type="text" id="fab-out-note" placeholder="ملاحظة للمعمل (مثال: تفصيل موديل الصيف)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-orange-500">
@@ -1180,6 +1220,267 @@
             </div>
         </section>
 
+        <!-- ==================== التبويب 5: المعامل الخارجية + خروج الرولات kg/m + أرباح المنتوجات + سجل الزبناء ==================== -->
+        <section id="view-ext" class="tab-view hidden space-y-6">
+
+            <!-- شريط إحصائيات المعامل الخارجية والأرباح والكريدي -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-200">
+                    <span class="text-[11px] font-bold text-orange-700 block">باقي مستحقات المعامل الخارجية</span>
+                    <strong id="ext-kpi-ws-balance" class="text-lg sm:text-xl font-black text-orange-600 block mt-1" dir="ltr">0.00 MAD</strong>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-200">
+                    <span class="text-[11px] font-bold text-sky-700 block">قيمة الرولات الخارجة (kg / m)</span>
+                    <strong id="ext-kpi-rolls-val" class="text-lg sm:text-xl font-black text-sky-600 block mt-1" dir="ltr">0.00 MAD</strong>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200">
+                    <span class="text-[11px] font-bold text-emerald-700 block">إجمالي أرباح المبيعات المسجلة</span>
+                    <strong id="ext-kpi-total-profit" class="text-lg sm:text-xl font-black text-emerald-600 block mt-1" dir="ltr">0.00 MAD</strong>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200">
+                    <span class="text-[11px] font-bold text-amber-700 block">إجمالي كريدي الزبناء (الباقي)</span>
+                    <strong id="ext-kpi-cust-credit" class="text-lg sm:text-xl font-black text-amber-600 block mt-1" dir="ltr">0.00 MAD</strong>
+                </div>
+            </div>
+
+            <!-- 1. المعامل الخارجية (غير الستة الأساسيين) وتسوية الحسابات -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border-2 border-orange-500/25 space-y-5">
+                <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center text-base shrink-0">
+                            <i class="fa-solid fa-building-user"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-black text-slate-800">1. المعامل الخارجية (فوق الستة الأساسيين)</h2>
+                            <p class="text-xs text-slate-500">تسجيل المعمل الخارجي، حساب قيمة الدفعة بعد خصم ثمن الثوب، المخلص، والباقي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- إضافة معمل خارجي -->
+                    <div class="lg:col-span-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h3 class="text-sm font-black text-slate-800">+ إضافة معمل خارجي جديد</h3>
+                        <form onsubmit="handleAddExternalWorkshop(event)" class="space-y-2.5">
+                            <input type="text" id="ews-name" placeholder="اسم المعمل الخارجي *" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-white outline-none focus:ring-2 focus:ring-orange-500">
+                            <input type="text" id="ews-phone" placeholder="رقم الهاتف (اختياري)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white outline-none focus:ring-2 focus:ring-orange-500" dir="ltr">
+                            <input type="text" id="ews-address" placeholder="العنوان / الحي (اختياري)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white outline-none focus:ring-2 focus:ring-orange-500">
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                                حفظ المعمل الخارجي
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- تسجيل دفعة / تسوية حساب معمل خارجي -->
+                    <div class="lg:col-span-8 bg-orange-50/40 p-4 rounded-2xl border border-orange-200 space-y-3">
+                        <h3 class="text-sm font-black text-slate-800">تسوية حساب معمل خارجي (قيمة الدفعة - ثمن الثوب = صافي المستحق)</h3>
+                        <form onsubmit="handleSettleExternalWorkshop(event)" class="space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اختر المعمل الخارجي *</label>
+                                    <select id="ews-settle-select" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold bg-white outline-none focus:ring-2 focus:ring-orange-500"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
+                                    <input type="date" id="ews-settle-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-white outline-none" dir="ltr">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">قيمة الدفعة الإجمالية (MAD)</label>
+                                    <input type="number" id="ews-gross-val" min="0" step="0.5" value="0" oninput="previewEwsSettlement()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-black bg-white outline-none" dir="ltr">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-rose-700 mb-1">خصم ثمن الثوب (MAD)</label>
+                                    <input type="number" id="ews-fabric-deduct" min="0" step="0.5" value="0" oninput="previewEwsSettlement()" class="w-full rounded-xl border border-rose-300 px-3 py-2 text-sm font-black text-rose-700 bg-white outline-none" dir="ltr">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-emerald-700 mb-1">المبلغ المخلص الآن (MAD)</label>
+                                    <input type="number" id="ews-paid-now" min="0" step="0.5" value="0" oninput="previewEwsSettlement()" class="w-full rounded-xl border border-emerald-300 px-3 py-2 text-sm font-black text-emerald-700 bg-white outline-none" dir="ltr">
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white p-3 rounded-xl text-xs">
+                                <div>
+                                    <span class="text-slate-400">صافي المستحق بعد خصم الثوب: </span>
+                                    <strong id="ews-preview-net" class="text-amber-400 font-black" dir="ltr">0.00 MAD</strong>
+                                </div>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="ews-deduct-cash" checked class="w-4 h-4 accent-emerald-500 rounded">
+                                    <span>خصم المبلغ المخلص من الصندوق العام</span>
+                                </label>
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition">
+                                    تأكيد التسوية وحفظ
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- بطاقات المعامل الخارجية -->
+                <div id="external-workshops-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+
+            <!-- 2. خروج الرولات بالوحدة (kg / m) وثمن الوحدة -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border-2 border-sky-500/25 space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-weight-scale"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-slate-800">2. خروج الرولات بالوحدة (kg / m) وثمن الوحدة</h2>
+                        <p class="text-xs text-slate-500">توثيق خروج الثوب بالكيلوغرام (kg) أو المتر (m) للمعامل الستة أو الخارجية وحساب تكلفته تلقائياً</p>
+                    </div>
+                </div>
+
+                <form onsubmit="handleDispatchFabricUnit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end bg-sky-50/40 p-4 rounded-2xl border border-sky-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">المعمل (الستة أو الخارجي) *</label>
+                        <select id="roll-unit-ws" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-extrabold bg-white outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">نوع الثوب / الرولو *</label>
+                        <select id="roll-unit-fab" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">الوحدة (kg / m) *</label>
+                        <select id="roll-unit-type" onchange="previewRollUnitVal()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-black bg-white outline-none">
+                            <option value="kg">كيلوغرام (kg)</option>
+                            <option value="m">متر (m)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">الكمية *</label>
+                        <input type="number" id="roll-unit-qty" min="0.1" step="0.1" placeholder="25" oninput="previewRollUnitVal()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-black bg-white outline-none" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ثمن الوحدة (MAD) *</label>
+                        <input type="number" id="roll-unit-price" min="0" step="0.5" placeholder="65" oninput="previewRollUnitVal()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-black bg-white outline-none" dir="ltr">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow transition">
+                        + تسجيل (<span id="roll-unit-preview-btn" dir="ltr">0 MAD</span>)
+                    </button>
+                </form>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                    <table class="w-full text-xs text-right">
+                        <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="py-2.5 px-3 font-extrabold">التاريخ</th>
+                                <th class="py-2.5 px-3 font-extrabold">المعمل</th>
+                                <th class="py-2.5 px-3 font-extrabold">الثوب</th>
+                                <th class="py-2.5 px-3 font-extrabold">الكمية والوحدة</th>
+                                <th class="py-2.5 px-3 font-extrabold">ثمن الوحدة</th>
+                                <th class="py-2.5 px-3 font-extrabold">القيمة الإجمالية</th>
+                                <th class="py-2.5 px-3 font-extrabold text-center">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fabric-rolls-unit-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. حساب تكلفة وأرباح كل منتوج (SH-DERBOMAR) -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border-2 border-emerald-500/25 space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-slate-800">3. تكلفة وأرباح كل منتوج (SH-DERBOMAR)</h2>
+                        <p class="text-xs text-slate-500">حدد تكلفة الثوب + أجرة المعمل + المصاريف لكل قطعة، وثمن البيع المرجعي لحساب صافي الربح تلقائياً</p>
+                    </div>
+                </div>
+
+                <form onsubmit="handleSaveProductCost(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end bg-emerald-50/40 p-4 rounded-2xl border border-emerald-200">
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اختر المنتوج *</label>
+                        <select id="pcost-prod-select" onchange="loadSelectedProductCost()" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-extrabold bg-white outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ثمن الثوب / قطعة</label>
+                        <input type="number" id="pcost-fabric" min="0" step="0.5" value="0" oninput="previewProductProfit()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-black bg-white outline-none" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">أجرة المعمل / قطعة</label>
+                        <input type="number" id="pcost-workshop" min="0" step="0.5" value="0" oninput="previewProductProfit()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-black bg-white outline-none" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">مصاريف أخرى / قطعة</label>
+                        <input type="number" id="pcost-extra" min="0" step="0.5" value="0" oninput="previewProductProfit()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-black bg-white outline-none" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-800 mb-1">ثمن البيع المقترح</label>
+                        <input type="number" id="pcost-sale" min="0" step="0.5" value="0" oninput="previewProductProfit()" class="w-full rounded-xl border border-emerald-400 px-2.5 py-2 text-sm font-black text-emerald-800 bg-white outline-none" dir="ltr">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition">
+                        حفظ (ربح: <span id="pcost-profit-badge" dir="ltr">0 MAD</span>)
+                    </button>
+                </form>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                    <table class="w-full text-xs text-right">
+                        <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="py-2.5 px-3 font-extrabold">المنتوج والموديل</th>
+                                <th class="py-2.5 px-3 font-extrabold">التكلفة الإجمالية / قطعة</th>
+                                <th class="py-2.5 px-3 font-extrabold">ثمن البيع المرجعي</th>
+                                <th class="py-2.5 px-3 font-extrabold">ربح القطعة الواحدة</th>
+                                <th class="py-2.5 px-3 font-extrabold">القطع المباعة</th>
+                                <th class="py-2.5 px-3 font-extrabold">إجمالي الأرباح المحققة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-profits-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. سجل الزبناء (الاسم، الهاتف، العنوان + المشتريات والكريدي) -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border-2 border-indigo-500/25 space-y-5">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-address-book"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-slate-800">4. سجل الزبناء وتتبع المشتريات والكريدي</h2>
+                        <p class="text-xs text-slate-500">احفظ بيانات الزبون (الاسم، الهاتف، العنوان) وتابع مجموع مشترياته والكريدي المتبقي عليه</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h3 class="text-sm font-black text-slate-800">+ إضافة زبون جديد</h3>
+                        <form onsubmit="handleAddCustomer(event)" class="space-y-2.5">
+                            <input type="text" id="cust-name" placeholder="الاسم الكامل للزبون *" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-white outline-none focus:ring-2 focus:ring-indigo-500">
+                            <input type="text" id="cust-phone" placeholder="رقم الهاتف (مثال: 06...)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white outline-none focus:ring-2 focus:ring-indigo-500" dir="ltr">
+                            <input type="text" id="cust-address" placeholder="العنوان / المدينة" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                                حفظ الزبون في السجل
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-8 overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-xs text-right">
+                            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2.5 px-3 font-extrabold">الزبون</th>
+                                    <th class="py-2.5 px-3 font-extrabold">الهاتف</th>
+                                    <th class="py-2.5 px-3 font-extrabold">العنوان</th>
+                                    <th class="py-2.5 px-3 font-extrabold">إجمالي المشتريات</th>
+                                    <th class="py-2.5 px-3 font-extrabold">الكريدي المتبقي</th>
+                                    <th class="py-2.5 px-3 font-extrabold text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
     </main>
 
     <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
@@ -1414,7 +1715,11 @@
                 carryOver: getEmptyCarryOver(),
                 fabrics: [],
                 products: [],
-                movements: []
+                movements: [],
+                externalWorkshops: [],
+                fabricRollsLog: [],
+                customers: [],
+                productCosts: {}
             };
         }
 
@@ -1610,6 +1915,10 @@
                 }
             }
             if (!chosen.carryOver) chosen.carryOver = getEmptyCarryOver();
+            if (!Array.isArray(chosen.externalWorkshops)) chosen.externalWorkshops = [];
+            if (!Array.isArray(chosen.fabricRollsLog)) chosen.fabricRollsLog = [];
+            if (!Array.isArray(chosen.customers)) chosen.customers = [];
+            if (!chosen.productCosts || typeof chosen.productCosts !== 'object') chosen.productCosts = {};
             return chosen;
         }
 
@@ -1711,7 +2020,11 @@
                     chunkCount: totalChunks,
                     carryOver: st.carryOver || getEmptyCarryOver(),
                     fabrics: (st.fabrics || []).map(({ image, ...rest }) => ({ ...rest, hasImage: imagesCache.has(rest.id) })),
-                    products: (st.products || []).map(({ image, ...rest }) => ({ ...rest, hasImage: imagesCache.has(rest.id) }))
+                    products: (st.products || []).map(({ image, ...rest }) => ({ ...rest, hasImage: imagesCache.has(rest.id) })),
+                    externalWorkshops: st.externalWorkshops || [],
+                    fabricRollsLog: st.fabricRollsLog || [],
+                    customers: st.customers || [],
+                    productCosts: st.productCosts || {}
                 });
                 isCloudConnected = true;
             } catch (err) {
@@ -1766,7 +2079,11 @@
                 carryOver: coreData.carryOver || getEmptyCarryOver(),
                 fabrics: coreData.fabrics || [],
                 products: coreData.products || [],
-                movements: mergedMovements
+                movements: mergedMovements,
+                externalWorkshops: coreData.externalWorkshops || [],
+                fabricRollsLog: coreData.fabricRollsLog || [],
+                customers: coreData.customers || [],
+                productCosts: coreData.productCosts || {}
             };
         }
 
@@ -2422,6 +2739,14 @@
             });
         };
 
+        window.onSaleCustomerSelect = function() {
+            const cId = document.getElementById('sale-customer-select').value;
+            const cust = (appState.customers || []).find(c => c.id === cId);
+            if (cust) {
+                document.getElementById('sale-note').value = cust.name;
+            }
+        };
+
         window.onSaleProductSelect = function(resetPrice = true) {
             const pId = document.getElementById('sale-product-select').value;
             const p = appState.products.find(x => x.id === pId);
@@ -2429,7 +2754,8 @@
             if (p) {
                 imgEl.src = getItemImage(p.id, p.model || p.name, '#eef2ff', '#4338ca');
                 if (resetPrice) {
-                    document.getElementById('sale-price').value = '';
+                    const savedCost = (appState.productCosts || {})[pId];
+                    document.getElementById('sale-price').value = savedCost && savedCost.salePrice > 0 ? savedCost.salePrice : '';
                 }
             }
             updateSaleTotalPreview();
@@ -2441,18 +2767,28 @@
             const currentStock = balances.productStats[pId]?.stock || 0;
             const qty = parseInt(document.getElementById('sale-qty').value) || 0;
             const price = parseFloat(document.getElementById('sale-price').value) || 0;
+            const total = qty * price;
 
-            document.getElementById('sale-stock-status').textContent = `المتوفر بدرب عمر: ${currentStock} قطعة`;
-            document.getElementById('sale-total-preview').textContent = formatMAD(qty * price);
+            const savedCost = (appState.productCosts || {})[pId];
+            const unitCost = savedCost ? (Number(savedCost.unitCost) || 0) : 0;
+            const estProfit = total - (qty * unitCost);
+
+            document.getElementById('sale-stock-status').textContent = `المتوفر بدرب عمر: ${currentStock} قطعة` + (unitCost > 0 ? ` • التكلفة: ${unitCost} MAD` : '');
+            document.getElementById('sale-total-preview').textContent = formatMAD(total);
+            const profEl = document.getElementById('sale-profit-preview');
+            if (profEl) {
+                profEl.textContent = formatMAD(estProfit);
+                profEl.className = estProfit >= 0 ? 'text-xs sm:text-sm font-black text-sky-400' : 'text-xs sm:text-sm font-black text-rose-400';
+            }
 
             const after = currentStock - qty;
             const afterEl = document.getElementById('sale-after-stock');
             if (after < 0) {
                 afterEl.textContent = `ناقص بـ ${Math.abs(after)} قطعة!`;
-                afterEl.className = 'text-sm font-extrabold text-rose-400';
+                afterEl.className = 'text-xs sm:text-sm font-extrabold text-rose-400';
             } else {
                 afterEl.textContent = `${after} قطعة`;
-                afterEl.className = 'text-sm font-extrabold text-amber-400';
+                afterEl.className = 'text-xs sm:text-sm font-extrabold text-amber-400';
             }
         };
 
@@ -2465,13 +2801,29 @@
             const date = document.getElementById('sale-date').value || getTodayStr();
             const qty = parseInt(document.getElementById('sale-qty').value) || 0;
             const unitPrice = parseFloat(document.getElementById('sale-price').value) || 0;
-            const note = document.getElementById('sale-note').value.trim() || 'زبون درب عمر';
+            const custId = document.getElementById('sale-customer-select').value;
+            const isCredit = document.getElementById('sale-is-credit').checked;
+            const cust = (appState.customers || []).find(c => c.id === custId);
+            const rawNote = document.getElementById('sale-note').value.trim();
+            const note = (rawNote || (cust ? cust.name : 'زبون درب عمر')) + (isCredit ? ' [كريدي]' : '');
 
             if (!prod || qty <= 0) return;
             const currentStock = balances.productStats[pId]?.stock || 0;
             if (qty > currentStock) {
                 showToast(`الكمية المطلوبة (${qty}) أكبر من المتوفر بدرب عمر (${currentStock} قطعة)!`, 'error');
                 return;
+            }
+
+            const lineTotal = qty * unitPrice;
+            const savedCost = (appState.productCosts || {})[pId];
+            const unitCost = savedCost ? (Number(savedCost.unitCost) || 0) : 0;
+            const profit = lineTotal - (qty * unitCost);
+
+            if (cust) {
+                cust.totalPurchases = (Number(cust.totalPurchases) || 0) + lineTotal;
+                if (isCredit) {
+                    cust.creditBalance = (Number(cust.creditBalance) || 0) + lineTotal;
+                }
             }
 
             appState.movements.unshift({
@@ -2481,14 +2833,19 @@
                 itemId: pId,
                 qty,
                 unitPrice,
+                unitCost,
+                profit,
+                customerId: custId || '',
+                isCredit,
                 note
             });
             document.getElementById('sale-qty').value = 1;
             document.getElementById('sale-price').value = '';
             document.getElementById('sale-note').value = '';
+            document.getElementById('sale-is-credit').checked = false;
             renderAll();
             await commitAndSaveState(appState, true);
-            showToast(`تم تسجيل وحفظ البيع (${formatMAD(qty * unitPrice)})!`, 'success');
+            showToast(`تم تسجيل وحفظ البيع (${formatMAD(lineTotal)})!`, 'success');
         };
 
         window.handleOtherIncome = async function(e) {
@@ -2563,21 +2920,36 @@
             showToast(`تم إدخال وحفظ ${qty} رولو للمستودع!`, 'success');
         };
 
+        window.updateFabOutTotalPreview = function() {
+            const qty = parseFloat(document.getElementById('fab-out-qty').value) || 0;
+            const price = parseFloat(document.getElementById('fab-out-unit-price').value) || 0;
+            const el = document.getElementById('fab-out-total-val');
+            if (el) el.textContent = formatMAD(qty * price);
+        };
+
         window.handleFabricToWorkshop = async function(e) {
             e.preventDefault();
             const balances = computeBalances();
             const workshopId = document.getElementById('fab-out-ws').value;
             const itemId = document.getElementById('fab-out-select').value;
-            const qty = parseInt(document.getElementById('fab-out-qty').value) || 0;
+            const qty = parseFloat(document.getElementById('fab-out-qty').value) || 0;
+            const unit = document.getElementById('fab-out-unit').value || 'roll';
+            const unitPrice = parseFloat(document.getElementById('fab-out-unit-price').value) || 0;
             const date = document.getElementById('fab-out-date').value || getTodayStr();
-            const note = document.getElementById('fab-out-note').value.trim();
+            const rawNote = document.getElementById('fab-out-note').value.trim();
 
             if (!workshopId || !itemId || qty <= 0) return;
-            const rem = balances.fabricStats[itemId]?.rem || 0;
-            if (qty > rem) {
-                showToast(`رصيد الرولوات بالمستودع (${rem}) غير كافٍ لإرسال ${qty} رولو!`, 'error');
-                return;
+            if (unit === 'roll') {
+                const rem = balances.fabricStats[itemId]?.rem || 0;
+                if (qty > rem) {
+                    showToast(`رصيد الرولوات بالمستودع (${rem}) غير كافٍ لإرسال ${qty} رولو!`, 'error');
+                    return;
+                }
             }
+
+            const totalValue = qty * unitPrice;
+            const unitLabel = unit === 'kg' ? 'kg' : unit === 'm' ? 'm' : 'رولو';
+            const note = `${qty} ${unitLabel}${unitPrice > 0 ? ` × ${unitPrice} MAD = ${totalValue} MAD` : ''}${rawNote ? ' — ' + rawNote : ''}`;
 
             appState.movements.unshift({
                 id: 'mov_' + Date.now(),
@@ -2585,14 +2957,37 @@
                 type: 'fabric_out',
                 workshopId,
                 itemId,
-                qty,
+                qty: unit === 'roll' ? qty : 0,
+                rawQty: qty,
+                unit,
+                unitPrice,
+                totalValue,
                 note
             });
+
+            if (unit === 'kg' || unit === 'm') {
+                const wsName = WORKSHOPS.find(w => w.id === workshopId)?.name || '';
+                const fabName = appState.fabrics.find(f => f.id === itemId)?.name || '';
+                appState.fabricRollsLog = appState.fabricRollsLog || [];
+                appState.fabricRollsLog.unshift({
+                    id: 'roll_' + Date.now(),
+                    date,
+                    workshopName: wsName,
+                    fabricName: fabName,
+                    unit,
+                    qty,
+                    unitPrice,
+                    totalValue
+                });
+            }
+
             document.getElementById('fab-out-note').value = '';
+            document.getElementById('fab-out-unit-price').value = '';
+            updateFabOutTotalPreview();
             renderAll();
             await commitAndSaveState(appState, true);
             const wsName = WORKSHOPS.find(w => w.id === workshopId)?.name || '';
-            showToast(`تم إرسال وحفظ ${qty} رولو إلى ${wsName}!`, 'success');
+            showToast(`تم إرسال وحفظ ${qty} ${unitLabel} إلى ${wsName}!`, 'success');
         };
 
         window.handleWorkshopOut = async function(e) {
@@ -3528,6 +3923,399 @@
             renderDailyView();
             renderWorkshopsAndStock(balances);
             renderCatalogCards(balances);
+            renderExtensionModules(balances);
+        }
+
+        // ==================== منطق الميزات الأربعة الجديدة (المعامل الخارجية + kg/m + أرباح المنتوجات + الزبناء) ====================
+        window.handleAddExternalWorkshop = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('ews-name').value.trim();
+            const phone = document.getElementById('ews-phone').value.trim();
+            const address = document.getElementById('ews-address').value.trim();
+            if (!name) return;
+
+            appState.externalWorkshops = appState.externalWorkshops || [];
+            appState.externalWorkshops.unshift({
+                id: 'ews_' + Date.now(),
+                name,
+                phone,
+                address,
+                totalGross: 0,
+                totalFabricDeducted: 0,
+                totalDue: 0,
+                totalPaid: 0,
+                balance: 0
+            });
+            e.target.reset();
+            renderAll();
+            await commitAndSaveState(appState, true);
+            showToast(`تمت إضافة المعمل الخارجي "${name}" بنجاح!`, 'success');
+        };
+
+        window.previewEwsSettlement = function() {
+            const gross = parseFloat(document.getElementById('ews-gross-val').value) || 0;
+            const deduct = parseFloat(document.getElementById('ews-fabric-deduct').value) || 0;
+            const net = Math.max(0, gross - deduct);
+            document.getElementById('ews-preview-net').textContent = formatMAD(net);
+        };
+
+        window.handleSettleExternalWorkshop = async function(e) {
+            e.preventDefault();
+            const wsId = document.getElementById('ews-settle-select').value;
+            const ws = (appState.externalWorkshops || []).find(w => w.id === wsId);
+            if (!ws) {
+                showToast('يرجى إضافة أو اختيار معمل خارجي أولاً!', 'error');
+                return;
+            }
+            const date = document.getElementById('ews-settle-date').value || getTodayStr();
+            const gross = parseFloat(document.getElementById('ews-gross-val').value) || 0;
+            const deduct = parseFloat(document.getElementById('ews-fabric-deduct').value) || 0;
+            const paid = parseFloat(document.getElementById('ews-paid-now').value) || 0;
+            const deductCash = document.getElementById('ews-deduct-cash').checked;
+
+            const netDue = Math.max(0, gross - deduct);
+            ws.totalGross = (Number(ws.totalGross) || 0) + gross;
+            ws.totalFabricDeducted = (Number(ws.totalFabricDeducted) || 0) + deduct;
+            ws.totalDue = (Number(ws.totalDue) || 0) + netDue;
+            ws.totalPaid = (Number(ws.totalPaid) || 0) + paid;
+            ws.balance = ws.totalDue - ws.totalPaid;
+
+            if (paid > 0 && deductCash) {
+                appState.movements.unshift({
+                    id: 'mov_' + Date.now(),
+                    date,
+                    type: 'other_expense',
+                    label: `دفعة معمل خارجي: ${ws.name}`,
+                    amount: paid,
+                    note: `قيمة الدفعة: ${gross} | خصم ثوب: ${deduct} | صافي مستحق: ${netDue}`
+                });
+            }
+
+            document.getElementById('ews-gross-val').value = 0;
+            document.getElementById('ews-fabric-deduct').value = 0;
+            document.getElementById('ews-paid-now').value = 0;
+            previewEwsSettlement();
+            renderAll();
+            await commitAndSaveState(appState, true);
+            showToast(`تم تسجيل تسوية حساب ${ws.name} بنجاح!`, 'success');
+        };
+
+        window.deleteExternalWorkshop = function(wsId) {
+            openConfirmModal('حذف معمل خارجي', 'هل تريد حذف هذا المعمل الخارجي من القائمة؟', async () => {
+                appState.externalWorkshops = (appState.externalWorkshops || []).filter(w => w.id !== wsId);
+                renderAll();
+                await commitAndSaveState(appState, true);
+                showToast('تم حذف المعمل الخارجي', 'info');
+            });
+        };
+
+        window.previewRollUnitVal = function() {
+            const qty = parseFloat(document.getElementById('roll-unit-qty').value) || 0;
+            const price = parseFloat(document.getElementById('roll-unit-price').value) || 0;
+            document.getElementById('roll-unit-preview-btn').textContent = `${(qty * price).toFixed(2)} MAD`;
+        };
+
+        window.handleDispatchFabricUnit = async function(e) {
+            e.preventDefault();
+            const wsName = document.getElementById('roll-unit-ws').value;
+            const fabId = document.getElementById('roll-unit-fab').value;
+            const unit = document.getElementById('roll-unit-type').value;
+            const qty = parseFloat(document.getElementById('roll-unit-qty').value) || 0;
+            const unitPrice = parseFloat(document.getElementById('roll-unit-price').value) || 0;
+            if (!wsName || !fabId || qty <= 0) return;
+
+            const fab = appState.fabrics.find(f => f.id === fabId);
+            const totalValue = qty * unitPrice;
+
+            appState.fabricRollsLog = appState.fabricRollsLog || [];
+            appState.fabricRollsLog.unshift({
+                id: 'roll_' + Date.now(),
+                date: getTodayStr(),
+                workshopName: wsName,
+                fabricName: fab ? `${fab.name} [${fab.model}]` : 'ثوب',
+                unit,
+                qty,
+                unitPrice,
+                totalValue
+            });
+
+            document.getElementById('roll-unit-qty').value = '';
+            document.getElementById('roll-unit-price').value = '';
+            previewRollUnitVal();
+            renderAll();
+            await commitAndSaveState(appState, true);
+            showToast(`تم تسجيل خروج ${qty} ${unit} بقيمة ${formatMAD(totalValue)}!`, 'success');
+        };
+
+        window.deleteFabricRollLog = async function(id) {
+            appState.fabricRollsLog = (appState.fabricRollsLog || []).filter(r => r.id !== id);
+            renderAll();
+            await commitAndSaveState(appState, true);
+            showToast('تم حذف السطر', 'info');
+        };
+
+        window.loadSelectedProductCost = function() {
+            const pId = document.getElementById('pcost-prod-select').value;
+            const c = (appState.productCosts || {})[pId] || { fabricCost: 0, workshopCost: 0, extraCost: 0, salePrice: 0 };
+            document.getElementById('pcost-fabric').value = c.fabricCost || 0;
+            document.getElementById('pcost-workshop').value = c.workshopCost || 0;
+            document.getElementById('pcost-extra').value = c.extraCost || 0;
+            document.getElementById('pcost-sale').value = c.salePrice || 0;
+            previewProductProfit();
+        };
+
+        window.previewProductProfit = function() {
+            const f = parseFloat(document.getElementById('pcost-fabric').value) || 0;
+            const w = parseFloat(document.getElementById('pcost-workshop').value) || 0;
+            const ex = parseFloat(document.getElementById('pcost-extra').value) || 0;
+            const s = parseFloat(document.getElementById('pcost-sale').value) || 0;
+            const profit = s - (f + w + ex);
+            document.getElementById('pcost-profit-badge').textContent = `${profit.toFixed(2)} MAD`;
+        };
+
+        window.handleSaveProductCost = async function(e) {
+            e.preventDefault();
+            const pId = document.getElementById('pcost-prod-select').value;
+            if (!pId) return;
+            const fabricCost = parseFloat(document.getElementById('pcost-fabric').value) || 0;
+            const workshopCost = parseFloat(document.getElementById('pcost-workshop').value) || 0;
+            const extraCost = parseFloat(document.getElementById('pcost-extra').value) || 0;
+            const salePrice = parseFloat(document.getElementById('pcost-sale').value) || 0;
+            const unitCost = fabricCost + workshopCost + extraCost;
+            const unitProfit = salePrice - unitCost;
+
+            appState.productCosts = appState.productCosts || {};
+            appState.productCosts[pId] = { fabricCost, workshopCost, extraCost, salePrice, unitCost, unitProfit };
+            renderAll();
+            await commitAndSaveState(appState, true);
+            showToast(`تم حفظ تكلفة وربح المنتوج (${formatMAD(unitProfit)} / قطعة)!`, 'success');
+        };
+
+        window.handleAddCustomer = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            if (!name) return;
+
+            appState.customers = appState.customers || [];
+            appState.customers.unshift({
+                id: 'cust_' + Date.now(),
+                name,
+                phone,
+                address,
+                totalPurchases: 0,
+                creditBalance: 0
+            });
+            e.target.reset();
+            renderAll();
+            await commitAndSaveState(appState, true);
+            showToast(`تم حفظ الزبون "${name}" في السجل!`, 'success');
+        };
+
+        window.payCustomerCredit = async function(custId) {
+            const cust = (appState.customers || []).find(c => c.id === custId);
+            if (!cust) return;
+            const raw = prompt(`أدخل المبلغ المؤدى من طرف الزبون (${cust.name}) - الكريدي الحالي: ${cust.creditBalance} MAD:`, cust.creditBalance);
+            if (raw === null) return;
+            const paid = parseFloat(raw) || 0;
+            if (paid <= 0) return;
+
+            cust.creditBalance = Math.max(0, (Number(cust.creditBalance) || 0) - paid);
+            appState.movements.unshift({
+                id: 'mov_' + Date.now(),
+                date: getTodayStr(),
+                type: 'other_income',
+                label: `تحصيل كريدي زبون: ${cust.name}`,
+                amount: paid,
+                note: `الباقي من الكريدي: ${cust.creditBalance} MAD`
+            });
+            renderAll();
+            await commitAndSaveState(appState, true);
+            showToast(`تم تسجيل دفعة ${formatMAD(paid)} وإضافتها للصندوق!`, 'success');
+        };
+
+        window.deleteCustomer = function(custId) {
+            openConfirmModal('حذف زبون', 'هل أنت متأكد من حذف هذا الزبون من السجل؟', async () => {
+                appState.customers = (appState.customers || []).filter(c => c.id !== custId);
+                renderAll();
+                await commitAndSaveState(appState, true);
+                showToast('تم حذف الزبون', 'info');
+            });
+        };
+
+        function renderExtensionModules(balances) {
+            const extWs = appState.externalWorkshops || [];
+            const rollsLog = appState.fabricRollsLog || [];
+            const custs = appState.customers || [];
+            const pCosts = appState.productCosts || {};
+
+            // Sync customer dropdown in POS Sale Form
+            const saleCustSel = document.getElementById('sale-customer-select');
+            if (saleCustSel) {
+                const prevCust = saleCustSel.value;
+                saleCustSel.innerHTML = `<option value="">-- زبون عابر (بدون سجل) --</option>` +
+                    custs.map(c => `<option value="${c.id}">${c.name}${c.phone ? ' (' + c.phone + ')' : ''}</option>`).join('');
+                if (prevCust && custs.some(c => c.id === prevCust)) saleCustSel.value = prevCust;
+            }
+
+            // Sync External Workshop select
+            const ewsSel = document.getElementById('ews-settle-select');
+            if (ewsSel) {
+                const prevEws = ewsSel.value;
+                ewsSel.innerHTML = extWs.length === 0
+                    ? '<option value="">أضف معملاً خارجياً أولاً</option>'
+                    : extWs.map(w => `<option value="${w.id}">${w.name} (الباقي: ${formatMAD(w.balance)})</option>`).join('');
+                if (prevEws && extWs.some(w => w.id === prevEws)) ewsSel.value = prevEws;
+            }
+
+            // Sync Roll Unit Workshop & Fabric selects
+            const rollWsSel = document.getElementById('roll-unit-ws');
+            if (rollWsSel) {
+                const allWsNames = [
+                    ...WORKSHOPS.map(w => w.name),
+                    ...extWs.map(w => `${w.name} (خارجي)`)
+                ];
+                rollWsSel.innerHTML = allWsNames.map(n => `<option value="${n}">${n}</option>`).join('');
+            }
+            const rollFabSel = document.getElementById('roll-unit-fab');
+            if (rollFabSel) {
+                rollFabSel.innerHTML = appState.fabrics.length === 0
+                    ? '<option value="">أضف ثوباً في الكتالوج أولاً</option>'
+                    : appState.fabrics.map(f => `<option value="${f.id}">${f.name} [${f.model}]</option>`).join('');
+            }
+
+            // Sync Product Cost select
+            const pcostSel = document.getElementById('pcost-prod-select');
+            if (pcostSel) {
+                const prevP = pcostSel.value;
+                pcostSel.innerHTML = appState.products.length === 0
+                    ? '<option value="">أضف منتوجاً في الكتالوج أولاً</option>'
+                    : appState.products.map(p => `<option value="${p.id}">${p.name} [${p.model}]</option>`).join('');
+                if (prevP && appState.products.some(p => p.id === prevP)) {
+                    pcostSel.value = prevP;
+                } else if (appState.products.length > 0) {
+                    pcostSel.value = appState.products[0].id;
+                    loadSelectedProductCost();
+                }
+            }
+
+            // KPIs
+            const totalWsBalance = extWs.reduce((acc, w) => acc + (Number(w.balance) || 0), 0);
+            const totalRollsVal = rollsLog.reduce((acc, r) => acc + (Number(r.totalValue) || 0), 0);
+            const totalCustCredit = custs.reduce((acc, c) => acc + (Number(c.creditBalance) || 0), 0);
+
+            let totalRealizedProfit = 0;
+            appState.products.forEach(p => {
+                const sold = balances.productStats[p.id]?.sold || 0;
+                const rev = balances.productStats[p.id]?.revenue || 0;
+                const uCost = pCosts[p.id]?.unitCost || 0;
+                totalRealizedProfit += (rev - (sold * uCost));
+            });
+
+            const elWsBal = document.getElementById('ext-kpi-ws-balance');
+            if (elWsBal) elWsBal.textContent = formatMAD(totalWsBalance);
+            const elRollsVal = document.getElementById('ext-kpi-rolls-val');
+            if (elRollsVal) elRollsVal.textContent = formatMAD(totalRollsVal);
+            const elTotProf = document.getElementById('ext-kpi-total-profit');
+            if (elTotProf) elTotProf.textContent = formatMAD(totalRealizedProfit);
+            const elCustCred = document.getElementById('ext-kpi-cust-credit');
+            if (elCustCred) elCustCred.textContent = formatMAD(totalCustCredit);
+
+            // Render External Workshops cards
+            const ewsGrid = document.getElementById('external-workshops-grid');
+            if (ewsGrid) {
+                ewsGrid.innerHTML = extWs.length === 0
+                    ? '<p class="col-span-full text-center text-xs text-slate-400 py-4">لا توجد معامل خارجية مضافة بعد.</p>'
+                    : extWs.map(w => `
+                        <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h4 class="font-black text-slate-800 text-sm">${w.name}</h4>
+                                    <p class="text-[11px] text-slate-500">${w.phone || 'بدون هاتف'} ${w.address ? '• ' + w.address : ''}</p>
+                                </div>
+                                <button onclick="deleteExternalWorkshop('${w.id}')" class="text-rose-500 hover:text-rose-700 text-xs px-2 py-1"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 bg-white p-2 rounded-xl border border-slate-200 text-center text-[11px]">
+                                <div>
+                                    <span class="text-slate-400 block text-[10px]">المستحق الصافي</span>
+                                    <strong class="font-black text-slate-800" dir="ltr">${Number(w.totalDue || 0).toFixed(0)}</strong>
+                                </div>
+                                <div class="border-x border-slate-100">
+                                    <span class="text-slate-400 block text-[10px]">المخلص</span>
+                                    <strong class="font-black text-emerald-600" dir="ltr">${Number(w.totalPaid || 0).toFixed(0)}</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block text-[10px]">الباقي</span>
+                                    <strong class="font-black text-orange-600" dir="ltr">${Number(w.balance || 0).toFixed(0)}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
+            // Render Fabric Rolls Unit table
+            const rollsTbody = document.getElementById('fabric-rolls-unit-tbody');
+            if (rollsTbody) {
+                rollsTbody.innerHTML = rollsLog.length === 0
+                    ? '<tr><td colspan="7" class="py-6 text-center text-slate-400 font-bold">لا توجد عمليات خروج ثوب بالوحدة (kg / m) بعد.</td></tr>'
+                    : rollsLog.map(r => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-bold text-slate-600" dir="ltr">${r.date}</td>
+                            <td class="py-2.5 px-3 font-extrabold text-slate-800">${r.workshopName}</td>
+                            <td class="py-2.5 px-3 font-bold text-slate-700">${r.fabricName}</td>
+                            <td class="py-2.5 px-3 font-black text-sky-700" dir="ltr">${r.qty} ${r.unit}</td>
+                            <td class="py-2.5 px-3 font-bold" dir="ltr">${formatMAD(r.unitPrice)}</td>
+                            <td class="py-2.5 px-3 font-black text-emerald-700" dir="ltr">${formatMAD(r.totalValue)}</td>
+                            <td class="py-2.5 px-3 text-center">
+                                <button onclick="deleteFabricRollLog('${r.id}')" class="text-rose-600 hover:text-rose-800 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                    `).join('');
+            }
+
+            // Render Product Profits table
+            const profTbody = document.getElementById('product-profits-tbody');
+            if (profTbody) {
+                profTbody.innerHTML = appState.products.length === 0
+                    ? '<tr><td colspan="6" class="py-6 text-center text-slate-400 font-bold">أضف منتوجات في الكتالوج لحساب أرباحها.</td></tr>'
+                    : appState.products.map(p => {
+                        const c = pCosts[p.id] || { unitCost: 0, salePrice: 0, unitProfit: 0 };
+                        const sold = balances.productStats[p.id]?.sold || 0;
+                        const rev = balances.productStats[p.id]?.revenue || 0;
+                        const realized = rev - (sold * (c.unitCost || 0));
+                        return `
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-2.5 px-3 font-extrabold text-slate-800">${p.name} <span class="text-slate-400">[${p.model}]</span></td>
+                                <td class="py-2.5 px-3 font-bold text-rose-700" dir="ltr">${formatMAD(c.unitCost)}</td>
+                                <td class="py-2.5 px-3 font-bold text-indigo-700" dir="ltr">${formatMAD(c.salePrice)}</td>
+                                <td class="py-2.5 px-3 font-black ${c.unitProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}" dir="ltr">${formatMAD(c.unitProfit)}</td>
+                                <td class="py-2.5 px-3 font-black text-slate-700" dir="ltr">${sold} قطعة</td>
+                                <td class="py-2.5 px-3 font-black ${realized >= 0 ? 'text-emerald-700' : 'text-rose-700'}" dir="ltr">${formatMAD(realized)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+            }
+
+            // Render Customers table
+            const custTbody = document.getElementById('customers-tbody');
+            if (custTbody) {
+                custTbody.innerHTML = custs.length === 0
+                    ? '<tr><td colspan="6" class="py-6 text-center text-slate-400 font-bold">لا يوجد زبناء مسجلون بعد.</td></tr>'
+                    : custs.map(c => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-800">${c.name}</td>
+                            <td class="py-2.5 px-3 font-bold text-slate-600" dir="ltr">${c.phone || '--'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${c.address || '--'}</td>
+                            <td class="py-2.5 px-3 font-black text-indigo-700" dir="ltr">${formatMAD(c.totalPurchases)}</td>
+                            <td class="py-2.5 px-3 font-black ${(c.creditBalance || 0) > 0 ? 'text-rose-600' : 'text-emerald-600'}" dir="ltr">${formatMAD(c.creditBalance)}</td>
+                            <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                                ${(c.creditBalance || 0) > 0 ? `<button onclick="payCustomerCredit('${c.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold ml-1">تسديد</button>` : ''}
+                                <button onclick="deleteCustomer('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                    `).join('');
+            }
         }
 
         window.exportDataJSON = function() {
@@ -3618,7 +4406,11 @@
                         carryOver: getEmptyCarryOver(),
                         fabrics: [],
                         products: [],
-                        movements: []
+                        movements: [],
+                        externalWorkshops: [],
+                        fabricRollsLog: [],
+                        customers: [],
+                        productCosts: {}
                     };
                     currentDailyPage = 1;
                     renderAll();
@@ -3639,6 +4431,8 @@
             document.getElementById('fab-out-date').value = today;
             document.getElementById('ws-out-date').value = today;
             document.getElementById('derb-in-date').value = today;
+            const ewsDateEl = document.getElementById('ews-settle-date');
+            if (ewsDateEl) ewsDateEl.value = today;
             document.getElementById('daily-date-picker').value = today;
             document.getElementById('week-start-picker').value = getWeekStartMonday(today);
             updateWeekRangeDisplay();
